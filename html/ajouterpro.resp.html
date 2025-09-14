@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un Projet</title>
+    <link rel="stylesheet" href="../css/ajouterpro.resp.css">
+
+</head>
+<body>
+    <div class="container">
+        <h1>Ajouter un Projet</h1>
+       
+        <form method="POST" action="http://localhost/archlog/php/ajouterpro.resp.php" enctype="multipart/form-data">
+
+
+
+
+            <div class="form-group">
+                <label for="titre">Titre du Projet</label>
+                <input type="text" name="titre" id="titre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description du Projet</label>
+                <textarea name="description" id="description" rows="5" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="date_limite">Date Limite de Collecte</label>
+                <input type="date" name="date_limite" id="date_limite" required>
+            </div>
+
+            <div class="form-group">
+                <label for="montant_total_a_collecter">Montant Total à Collecter</label>
+                <input type="number" name="montant_total_a_collecter" id="montant_total_a_collecter" required step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="montant_total_collecte">Montant Collecté</label>
+                <input type="number" name="montant_total_collecte" id="montant_total_collecte" required step="0.01" value="0">
+            </div>
+
+          
+
+            <button type="submit" name="submit">Ajouter le Projet</button>
+        </form>
+        <a href="manager.dash.html" class="btn">go back</a>
+  
+    </div>
+    <!--If the date limite  is in the past, it stops the form from submitting  and shows a custom alert:-->
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+          if (new Date(document.getElementById('date_limite').value) < new Date().setHours(0,0,0,0)) { e.preventDefault(); alert('La date limite doit être aujourd\'hui ou dans le futur.'); }
+        });
+        </script>
+        
+
+    
+</body>
+</html>

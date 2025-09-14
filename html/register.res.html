@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="stylesheet" href="../css/register.res.css"> <!-- external CSS file -->
+
+    <meta charset="utf-8">
+    <title>Register</title>
+   
+</head>
+<body>
+    
+    <div class="container">
+        <h1>S'inscrire</h1>
+    
+        <form method="POST" action="http://localhost/archlog/php/register.resp.php" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Nom</label>
+                <input type="text" name="nom" required>
+            </div>
+
+            <div class="form-group">
+                <label>Prénom</label>
+                <input type="text" name="prenom" required>
+            </div>
+
+            <div class="form-group">
+                <label>CIN (8 chiffres)</label>
+                <input type="text" name="cin" pattern="\d{8}" title="Le CIN doit contenir exactement 8 chiffres." required>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Nom de l'association</label>
+                <input type="text" name="nom_association" required>
+            </div>
+
+            <div class="form-group">
+                <label>Adresse de l'association</label>
+                <textarea name="adresse_association" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Matricule fiscal (ex: $ABC12)</label>
+                <input type="text" name="matricule_fiscal" pattern="^\$[A-Z]{3}\d{2}$" title="Format: $ABC12" required>
+            </div>
+
+            <div class="form-group">
+                <label>Logo de l'association</label>
+                <input type="file" name="logo" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label>Pseudo (lettres uniquement)</label>
+                <input type="text" name="pseudo" pattern="^[a-zA-Z]+$" title="Le pseudo doit contenir uniquement des lettres." required>
+            </div>
+
+            <div class="form-group">
+                <label>Mot de passe (min 8 caractères, termine par $ ou #)</label>
+                <input type="password" name="pwrd" pattern="^[a-zA-Z0-9]{7,}[\$#]$" title="Minimum 8 caractères alphanumériques et se termine par $ ou #" required>
+            </div>
+
+            <button type="submit" name="submit">Register</button>
+            <a href="../index.php">go back</a>
+            <a href="login.resp.html">login</a>
+        </form>
+    </div>
+
+
+    
+<script>
+const passwordInput = document.querySelector('input[name="pwrd"]');
+const strengthText = document.createElement('div');
+strengthText.style.marginTop = '5px';
+strengthText.style.fontWeight = 'bold';
+passwordInput.parentNode.appendChild(strengthText);
+
+passwordInput.addEventListener('input', function() {
+    const value = passwordInput.value;
+    let strength = '';
+
+    if (value.length < 8) {
+        strength = 'Trop court';
+        strengthText.style.color = 'red';
+    } else if (!/[\$#]/.test(value)) {
+        strength = 'Doit se terminer par $ ou #';
+        strengthText.style.color = 'orange';
+    } else {
+        strength = 'Mot de passe fort';
+        strengthText.style.color = 'green';
+    }
+
+    strengthText.textContent = strength;
+});
+</script>
+
+
+ 
+
+</body>
+</html>

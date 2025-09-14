@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="../css/login.donateur.css">
+
+</head>
+<body>
+
+    <div class="login-container">
+        
+        <!-- this relies the html to the php -->
+
+        <form method="POST" action="http://localhost/archlog/php/login.donateur.php" enctype="multipart/form-data">
+            <h1>Login, Donateur!</h1>
+            <label for="pseudo">Pseudo:</label>
+            <input type="text" name="pseudo" id="pseudo" required>
+
+            <label for="pwrd">Password:</label>
+            <input type="password" name="pwrd" id="pwrd" required>
+
+            <button type="submit" name="submit">Login</button>
+        </form>
+
+        <br>
+        <a href="register.donateur.php">Sign up, DIVA <3</a>
+        <br>
+        <a href="../index.php">Logout</a>
+    </div>
+
+</body>
+</html>
+
